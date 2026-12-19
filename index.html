@@ -7,48 +7,48 @@
   <title>PawPrint | Dog, Cat or Other Classifier</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root { --ink:#25243a; --muted:#77768b; --purple:#7065d8; --purple-dark:#594fc1; --lav:#f1efff; --line:#e9e7f3; --bg:#f8f7fc; }
+    :root { --ink:#30283d; --muted:#82798f; --purple:#9678cf; --purple-dark:#7658b2; --lav:#f2ecfb; --line:#e9e1f2; --bg:#fbf9fe; }
     * { box-sizing:border-box; }
-    body { margin:0; min-height:100vh; background:radial-gradient(circle at 10% 0%,#eeebff 0,transparent 32%),var(--bg); color:var(--ink); font-family:"DM Sans",sans-serif; }
+    body { margin:0; min-height:100vh; background:radial-gradient(circle at 10% 0%,#f1eafb 0,transparent 32%),var(--bg); color:var(--ink); font-family:"Nunito Sans",sans-serif; }
     .wrap { width:min(1050px,92%); margin:auto; padding:30px 0 42px; }
     header { display:flex; align-items:center; justify-content:space-between; margin-bottom:34px; }
-    .brand { display:flex; gap:11px; align-items:center; font:800 21px Manrope,sans-serif; letter-spacing:-.6px; }
-    .logo { width:40px;height:40px;border-radius:14px;background:var(--purple);display:grid;place-items:center;color:white;font-size:22px;box-shadow:0 7px 18px #7065d844; }
+    .brand { display:flex; gap:11px; align-items:center; font:800 21px Poppins,sans-serif; letter-spacing:-.6px; }
+    .logo { width:40px;height:40px;border-radius:14px;background:var(--purple);display:grid;place-items:center;color:white;font-size:22px;box-shadow:0 7px 18px #9678cf3d; }
     .tag { color:var(--muted);font-size:13px;background:white;border:1px solid var(--line);padding:8px 13px;border-radius:99px; }
     .hero { text-align:center; margin:28px 0 30px; }
     .eyebrow { color:var(--purple-dark);font-size:12px;font-weight:700;letter-spacing:1.7px;text-transform:uppercase; }
-    h1 { font:800 clamp(32px,5vw,48px)/1.12 Manrope,sans-serif;letter-spacing:-1.8px;margin:12px 0 10px; }
+    h1 { font:700 clamp(32px,5vw,48px)/1.12 Poppins,sans-serif;letter-spacing:-1.8px;margin:12px 0 10px; }
     .hero p { color:var(--muted);margin:0;font-size:15px; }
     .layout { display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:stretch; }
     .panel { background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 12px 35px #332a6b0b; }
-    .panel h2 { font:700 17px Manrope,sans-serif;margin:0 0 5px; }
+    .panel h2 { font:700 17px Poppins,sans-serif;margin:0 0 5px; }
     .sub { color:var(--muted);font-size:13px;margin:0 0 18px; }
-    .preview { height:300px;border:1.5px dashed #d8d4ed;border-radius:18px;background:#faf9ff;display:grid;place-items:center;overflow:hidden;position:relative; }
+    .preview { height:300px;border:1.5px dashed #d9cbea;border-radius:18px;background:#fcfaff;display:grid;place-items:center;overflow:hidden;position:relative; }
     .preview img,.preview canvas { width:100%;height:100%;object-fit:contain;display:none; }
     .placeholder { text-align:center;color:var(--muted);padding:20px; }
     .placeholder .paw { font-size:42px;margin-bottom:8px; }
     .placeholder strong { display:block;color:var(--ink);font-size:14px;margin-bottom:4px; }
     .actions { display:flex;gap:10px;flex-wrap:wrap;margin-top:16px; }
-    button,.upload-label { border:0;border-radius:12px;padding:12px 16px;font:700 13px "DM Sans";cursor:pointer;transition:.18s;display:inline-flex;align-items:center;justify-content:center;gap:8px; }
+    button,.upload-label { border:0;border-radius:12px;padding:12px 16px;font:700 13px "Nunito Sans";cursor:pointer;transition:.18s;display:inline-flex;align-items:center;justify-content:center;gap:8px; }
     button:disabled { opacity:.45;cursor:not-allowed; }
-    .primary { background:var(--purple);color:white;box-shadow:0 6px 14px #7065d833; }
+    .primary { background:var(--purple);color:white;box-shadow:0 6px 14px #9678cf35; }
     .primary:hover:not(:disabled) { background:var(--purple-dark);transform:translateY(-1px); }
     .secondary,.upload-label { background:var(--lav);color:var(--purple-dark); }
-    .secondary:hover,.upload-label:hover { background:#e7e3ff; }
+    .secondary:hover,.upload-label:hover { background:#e9def7; }
     input[type=file] { display:none; }
     #webcam-container { width:100%; }
-    #webcam-container canvas { width:100%;height:300px;object-fit:contain;border-radius:16px;background:#faf9ff; }
+    #webcam-container canvas { width:100%;height:300px;object-fit:contain;border-radius:16px;background:#fcfaff; }
     .right-panel { display:flex;flex-direction:column; }
-    .result-box { background:linear-gradient(145deg,#f4f2ff,#fbfaff);border:1px solid #e8e4ff;border-radius:18px;padding:22px;margin-top:8px; }
+    .result-box { background:linear-gradient(145deg,#f4effb,#fcfaff);border:1px solid #e8def5;border-radius:18px;padding:22px;margin-top:8px; }
     .result-label { color:var(--muted);font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase; }
-    .prediction { font:800 35px Manrope,sans-serif;letter-spacing:-1px;margin:7px 0 3px;color:var(--purple-dark); }
+    .prediction { font:800 35px Poppins,sans-serif;letter-spacing:-1px;margin:7px 0 3px;color:var(--purple-dark); }
     .confidence { color:var(--muted);font-size:13px; }
     .bars { margin-top:23px;display:grid;gap:17px; }
     .bar-head { display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:8px; }
-    .track { height:9px;background:#efedf6;border-radius:99px;overflow:hidden; }
-    .fill { height:100%;width:0;background:linear-gradient(90deg,#8d83ed,#6257ce);border-radius:99px;transition:width .35s ease; }
+    .track { height:9px;background:#f0ebf5;border-radius:99px;overflow:hidden; }
+    .fill { height:100%;width:0;background:linear-gradient(90deg,#b39add,#8062bd);border-radius:99px;transition:width .35s ease; }
     .hint { color:var(--muted);font-size:12px;line-height:1.6;margin-top:auto;padding-top:22px; }
     .status { min-height:20px;color:var(--muted);font-size:12px;margin-top:12px; }
     footer { text-align:center;color:#9290a2;font-size:11px;margin-top:25px; }
