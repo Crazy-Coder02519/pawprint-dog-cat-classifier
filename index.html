@@ -25,22 +25,35 @@
     .panel { background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 12px 35px #332a6b0b; }
     .panel h2 { font:700 17px Poppins,sans-serif;margin:0 0 5px; }
     .sub { color:var(--muted);font-size:13px;margin:0 0 18px; }
-    .preview {
-    min-height:300px;
-    height: auto;
-    max-height: 420px;
-    border:1.5px dashed #d9cbea;
-    border-radius:18px;
-    background:#fcfaff;
-    display:grid;
-    place-items:center;
-    overflow:hidden;
-    position:relative;
+   .preview {
+    min-height: 300px;
+    height: 420px;
+    border: 1.5px dashed #d9cbea;
+    border-radius: 18px;
+    background: #fcfaff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
 }
 
 .preview img {
-    max-height:420px;
+    display: none;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 400px;
+    object-fit: contain;
+    object-position: center;
 }
+
+.preview canvas {
+    max-width: 100%;
+    max-height: 400px;
+    object-fit: contain;
+}
+
    .preview img,.preview canvas {
     display: none;
     width: 100%;
@@ -172,6 +185,7 @@
       const img = $("image-preview");
       img.onload = () => URL.revokeObjectURL(url);
       img.src = url;
+      stopCamera();
       img.style.display = "block";
       $("placeholder").style.display = "none";
       $("webcam-container").style.display = "none";
